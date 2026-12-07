@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk: Edgerunners</title>
+
+    <!-- Enlace al CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>CYBERPUNK: EDGERUNNERS</h1>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav>
+            <ul>
+                <li><a href="#principal">Principal</a></li>
+                <li><a href="#historia">Historia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section id="principal" class="principal">
+
+        <h2>BIENVENIDO A NIGHT CITY</h2>
+
+        <p>
+            En una ciudad dominada por la tecnología,
+            el poder y la violencia, sobrevivir es todo un desafío.
+        </p>
+
+        <img src="imagenes/david de 1.jpg"
+             alt="Cyberpunk Edgerunners">
+
+        <a href="#historia" class="boton">
+            DESCUBRE LA HISTORIA
+        </a>
+
+    </section>
+
+    <!-- SECCIÓN HISTORIA -->
+    <section id="historia" class="historia">
+
+        <h2>LA HISTORIA</h2>
+
+        <p>
+            Cyberpunk: Edgerunners cuenta la historia de
+            David Martinez, un joven que vive en Night City,
+            una metrópolis futurista donde la tecnología
+            y los implantes cibernéticos forman parte
+            de la vida cotidiana.
+        </p>
+
+        <p>
+            Después de una serie de acontecimientos que
+            cambian su vida, David decide convertirse
+            en un Edgerunner, un mercenario que trabaja
+            al margen de la ley.
+        </p>
+
+        <img src="imagenes/ciudada.jpg"
+             alt="Personajes de Cyberpunk Edgerunners">
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+       
+    </footer>
+
+<!-- SECCIÓN PERSONAJES -->
+<section id="personajes" class="personajes">
+
+    <h2>PERSONAJES PRINCIPALES</h2>
+
+    <p class="subtitulo">
+        Conoce a los protagonistas de Night City
+    </p>
+
+    <div class="contenedor-personajes">
+
+        <!-- DAVID -->
+        <div class="tarjeta">
+            <img src="imagenes/davidd.jpg" alt="David Martinez">
+            <h3>David Martinez</h3>
+            <p>
+                Un joven de Night City que busca encontrar
+                su propio camino y convertirse en Edgerunner.
+            </p>
+        </div>
+
+        <!-- LUCY -->
+        <div class="tarjeta">
+            <img src="imagenes/lucy.jpg" alt="Lucy">
+            <h3>Lucy</h3>
+            <p>
+                Una hábil netrunner que sueña con escapar
+                de Night City y conocer un mundo diferente.
+            </p>
+        </div>
+
+        <!-- REBECCA -->
+        <div class="tarjeta">
+            <img src="imagenes/rebecca.jpg" alt="Rebecca">
+            <h3>Rebecca</h3>
+            <p>
+                Una integrante del equipo de David,
+                conocida por su personalidad fuerte y directa.
+            </p>
+        </div>
+
+        <!-- MAINE -->
+        <div class="tarjeta">
+            <img src="imagenes/maine.jpg" alt="Maine">
+            <h3>Maine</h3>
+            <p>
+                El líder del grupo de Edgerunners.
+                Es un mercenario experimentado.
+            </p>
+        </div>
+
+        <!-- DORIO -->
+        <div class="tarjeta">
+            <img src="imagenes/dorio.jpg" alt="Dorio">
+            <h3>Dorio</h3>
+            <p>
+                Una integrante importante del equipo
+                y compañera cercana de Maine.
+            </p>
+        </div>
+
+        <!-- PILAR -->
+        <div class="tarjeta">
+            <img src="imagenes/pilar.jpg" alt="Pilar">
+            <h3>Pilar</h3>
+            <p>
+                Un técnico del equipo, conocido por
+                su personalidad divertida y extravagante.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<button id="cambiar-tema" type="button">Cambiar a tema claro</button>
+
+<canvas id="neon-particles" aria-hidden="true"></canvas>
+<script>
+    const canvas = document.getElementById("neon-particles");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    const maxParticles = 160;
+    let width;
+    let height;
+    let pixelRatio;
+
+    function resizeCanvas() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+
+        for (let i = 0; i < 3; i++) {
+            particles.push({
+                x: event.clientX,
+                y: event.clientY,
+                vx: (Math.random() - 0.5) * 2.4,
+                vy: (Math.random() - 0.5) * 2.4,
+                life: 1,
+                size: Math.random() * 3 + 1
+            });
+        }
+
+        if (particles.length > maxParticles) {
+            particles.splice(0, particles.length - maxParticles);
+        }
+    });
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const particle = particles[i];
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.life -= 0.018;
+
+            if (particle.life <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+
+            ctx.globalAlpha = particle.life;
+            ctx.fillStyle = "#00d9ff";
+            ctx.shadowColor = "#00bfff";
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

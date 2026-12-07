@@ -1,0 +1,266 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* ENCABEZADO */
+header {
+    background-color: #111;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #fcee0a;
+}
+
+header h1 {
+    color: #fcee0a;
+    font-size: 30px;
+}
+
+/* MENÚ */
+nav ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 20px;
+}
+
+nav a {
+    color: #ff00a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #fcee0a;
+}
+
+/* PRINCIPAL */
+.principal {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(#111, #250020);
+}
+
+.principal h2 {
+    color: #fcee0a;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.principal p {
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.principal img {
+    width: 80%;
+    max-width: 800px;
+    border: 3px solid #ff00a8;
+    margin-bottom: 30px;
+}
+
+/* BOTÓN */
+.boton {
+    display: block;
+    width: fit-content;
+    margin: auto;
+    padding: 15px 25px;
+    background-color: #fcee0a;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background-color: #ff00a8;
+    color: white;
+}
+
+/* HISTORIA */
+.historia {
+    padding: 70px 10%;
+    text-align: center;
+    background-color: #111;
+}
+
+.historia h2 {
+    color: #ff00a8;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.historia p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.historia img {
+    width: 80%;
+    max-width: 700px;
+    margin-top: 25px;
+    border: 3px solid #fcee0a;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #050505;
+    padding: 25px;
+    text-align: center;
+    color: #fcee0a;
+}
+
+
+
+/* SECCIÓN PERSONAJES */
+
+.personajes {
+    background-color: #080808;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.personajes h2 {
+    color: #fcee0a;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* CONTENEDOR DE TARJETAS */
+
+.contenedor-personajes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* TARJETAS */
+
+.tarjeta {
+    background-color: #151515;
+    border: 2px solid #ff00a8;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    border-color: #fcee0a;
+    box-shadow: 0 0 20px #ff00a8;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.tarjeta h3 {
+    color: #fcee0a;
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.tarjeta p {
+    color: white;
+    line-height: 1.6;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 768px) {
+    .contenedor-personajes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor-personajes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* NEON PARTICLES */
+#neon-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#cambiar-tema {
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: 2px solid #00d9ff;
+    background: transparent;
+    color: #00d9ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body,
+header,
+.principal,
+.historia,
+.personajes,
+footer,
+.tarjeta {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.tema-claro {
+    background-color: #fff;
+    color: #161616;
+}
+
+.tema-claro header,
+.tema-claro .historia,
+.tema-claro footer {
+    background-color: #eee;
+}
+
+.tema-claro .principal {
+    background: linear-gradient(#fff, #eee8f5);
+}
+
+.tema-claro .personajes {
+    background-color: #f7f7f7;
+}
+
+.tema-claro .tarjeta {
+    background-color: #fff;
+}
+
+.tema-claro .historia p,
+.tema-claro .subtitulo,
+.tema-claro .tarjeta p {
+    color: #222;
+}
+
+.tema-claro #cambiar-tema {
+    background-color: #00d9ff;
+    color: #111;
+}
